@@ -1,20 +1,18 @@
-import { Card, ListGroup, Badge } from "react-bootstrap";
+import { Badge } from "react-bootstrap";
 import { formatPrice } from "../utils/formatPrice";
 
 const PLACEHOLDER = "/images/placeholder.svg";
 
 function MenuSection({ section }) {
   return (
-    <Card className="menu-card h-100">
-      <Card.Header as="h2" className="menu-card-title">
-        {section.category}
-      </Card.Header>
-      <ListGroup variant="flush">
+    <section className="menu-section">
+      <h2 className="menu-section-title">
+        <span>{section.category}</span>
+      </h2>
+
+      <div className="menu-items">
         {section.items.map((item) => (
-          <ListGroup.Item
-            key={item.name}
-            className="d-flex align-items-center gap-3"
-          >
+          <div key={item.name} className="menu-item">
             <img
               src={item.image || PLACEHOLDER}
               alt={item.name}
@@ -25,25 +23,27 @@ function MenuSection({ section }) {
                 e.currentTarget.src = PLACEHOLDER;
               }}
             />
-            <div className="flex-grow-1">
-              <div className="fw-semibold">
-                {item.name}{" "}
-                {item.onTap && <Badge bg="danger">alla spina</Badge>}
+            <div className="menu-item-body">
+              <div className="menu-item-head">
+                <span className="menu-item-name">
+                  {item.name}{" "}
+                  {item.onTap && <Badge bg="danger">alla spina</Badge>}
+                </span>
+                <span className="menu-item-dots" aria-hidden="true"></span>
+                <span className="menu-item-price">
+                  {formatPrice(item.price)}
+                </span>
               </div>
               {item.description && (
-                <small className="text-muted">{item.description}</small>
+                <small className="menu-item-desc">{item.description}</small>
               )}
             </div>
-            <span className="fw-bold text-nowrap">
-              {formatPrice(item.price)}
-            </span>
-          </ListGroup.Item>
+          </div>
         ))}
-      </ListGroup>
-      {section.note && (
-        <Card.Footer className="small fst-italic">{section.note}</Card.Footer>
-      )}
-    </Card>
+      </div>
+
+      {section.note && <p className="menu-section-note">{section.note}</p>}
+    </section>
   );
 }
 

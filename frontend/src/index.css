@@ -101,70 +101,105 @@ a:hover {
   margin: 0.75rem auto 0;
 }
 
-/* ---------- Card del menu ---------- */
-.menu-card {
-  background-color: var(--wood);
-  border: 1px solid var(--gold);
-  color: var(--cream);
+/* ---------- Menu ---------- */
+.menu-container {
+  max-width: 820px;
 }
 
-.menu-card-title {
-  background-color: var(--green);
+.menu-section {
+  margin-bottom: 3.5rem;
+}
+
+/* Titolo di sezione con linee ai lati */
+.menu-section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   color: var(--gold);
-  font-size: 1.25rem;
-  letter-spacing: 0.12em;
-  margin: 0;
-  border-bottom: 1px solid var(--gold);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
 }
 
-.menu-card .list-group-item {
-  background-color: transparent;
-  color: var(--cream);
-  border-color: rgba(201, 162, 75, 0.25);
+.menu-section-title::before,
+.menu-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
 }
 
-/* Nomi dei piatti */
-.menu-card .fw-semibold {
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-item-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  flex-shrink: 0;
+}
+
+.menu-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Nome ..... prezzo */
+.menu-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.menu-item-name {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-/* Prezzi */
-.menu-card .fw-bold.text-nowrap {
+.menu-item-dots {
+  flex: 1;
+  border-bottom: 2px dotted rgba(201, 162, 75, 0.45);
+  transform: translateY(-4px);
+  min-width: 1rem;
+}
+
+.menu-item-price {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--gold);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
 }
 
-/* Descrizioni e note */
-.menu-card .text-muted {
-  color: #b9a888 !important;
-}
-
-.menu-card small,
-.menu-card .card-footer {
-  font-family: 'Lato', sans-serif;
+.menu-item-desc {
+  display: block;
+  color: #b9a888;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
+  margin-top: 0.1rem;
 }
 
-.menu-card .card-footer {
-  background-color: transparent;
-  border-top: 1px solid var(--gold);
+.menu-section-note {
+  text-align: center;
+  font-style: italic;
   color: #b9a888;
-}
-
-/* Immagini dei prodotti */
-.menu-item-img {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--gold);
-  flex-shrink: 0;
+  font-size: 0.9rem;
+  margin: 1.5rem 0 0;
 }
 
 /* ---------- Da tablet in su ---------- */
