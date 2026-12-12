@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&display=swap');
 
 :root {
   --wood-dark: #1c1410;
@@ -9,25 +9,62 @@
   --cream: #f1e4c8;
 }
 
+/* ---------- Base ---------- */
 body {
   background-color: var(--wood-dark);
   color: var(--cream);
   font-family: 'Lato', sans-serif;
 }
 
-h1, h2, .navbar-brand {
-  font-family: 'Playfair Display', serif;
-  letter-spacing: 0.03em;
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
+a {
+  color: var(--gold);
+}
+
+a:hover {
+  color: #e0be6a;
+}
+
+/* ---------- Navbar ---------- */
 .navbar {
   background-color: var(--green) !important;
   border-bottom: 3px solid var(--gold);
 }
 
-.navbar-brand {
-  color: var(--gold) !important;
-  font-weight: 700;
+.app-navbar {
+  padding: 0.5rem 0;
+}
+
+.navbar-inner {
+  display: flex;
+  flex-direction: column;      /* mobile: logo sopra, voci sotto */
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-brand-custom {
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-logo {
+  height: 90px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.navbar-links {
+  flex-direction: row;         /* voci in orizzontale anche su mobile */
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
 }
 
 .navbar .nav-link {
@@ -39,9 +76,20 @@ h1, h2, .navbar-brand {
   color: var(--gold) !important;
 }
 
+.navbar-links .nav-link {
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* ---------- Titoli di pagina ---------- */
 .page-title {
   color: var(--gold);
-  font-weight: 700;
+  font-size: 2.2rem;
+  letter-spacing: 0.15em;
 }
 
 .page-title::after {
@@ -53,6 +101,7 @@ h1, h2, .navbar-brand {
   margin: 0.75rem auto 0;
 }
 
+/* ---------- Card del menu ---------- */
 .menu-card {
   background-color: var(--wood);
   border: 1px solid var(--gold);
@@ -62,7 +111,8 @@ h1, h2, .navbar-brand {
 .menu-card-title {
   background-color: var(--green);
   color: var(--gold);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
   margin: 0;
   border-bottom: 1px solid var(--gold);
 }
@@ -73,12 +123,32 @@ h1, h2, .navbar-brand {
   border-color: rgba(201, 162, 75, 0.25);
 }
 
+/* Nomi dei piatti */
+.menu-card .fw-semibold {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Prezzi */
+.menu-card .fw-bold.text-nowrap {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Descrizioni e note */
 .menu-card .text-muted {
   color: #b9a888 !important;
 }
 
-.menu-card .fw-bold.text-nowrap {
-  color: var(--gold);
+.menu-card small,
+.menu-card .card-footer {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
 }
 
 .menu-card .card-footer {
@@ -87,14 +157,7 @@ h1, h2, .navbar-brand {
   color: #b9a888;
 }
 
-a {
-  color: var(--gold);
-}
-
-a:hover {
-  color: #e0be6a;
-}
-
+/* Immagini dei prodotti */
 .menu-item-img {
   width: 64px;
   height: 64px;
@@ -102,4 +165,20 @@ a:hover {
   border-radius: 6px;
   border: 1px solid var(--gold);
   flex-shrink: 0;
+}
+
+/* ---------- Da tablet in su ---------- */
+@media (min-width: 768px) {
+  .navbar-inner {
+    flex-direction: row;         /* logo a sinistra, voci a destra */
+    justify-content: space-between;
+  }
+
+  .navbar-logo {
+    height: 70px;
+  }
+
+  .navbar-links .nav-link {
+    font-size: 0.95rem;
+  }
 }

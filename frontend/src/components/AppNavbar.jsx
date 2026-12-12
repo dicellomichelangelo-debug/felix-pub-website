@@ -3,28 +3,29 @@ import { NavLink } from "react-router-dom";
 
 function AppNavbar() {
   return (
-    <Navbar bg="dark" variant="dark" expand="md">
-      <Container>
-        <Navbar.Brand as={NavLink} to="/">
-          Pub Paninoteca Felix
+    <Navbar variant="dark" className="app-navbar">
+      <Container className="navbar-inner">
+        <Navbar.Brand as={NavLink} to="/" className="navbar-brand-custom">
+          <img
+            src="/images/insegna.png"
+            alt="Pub Paninoteca Felix"
+            className="navbar-logo"
+          />
         </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-nav" />
-        <Navbar.Collapse id="main-nav">
-          <Nav className="ms-auto">
-            <Nav.Link as={NavLink} to="/">
-              Home
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/menu">
-              Menu
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/birre">
-              Birre
-            </Nav.Link>
-            <Nav.Link as={NavLink} to="/contatti">
-              Contatti
-            </Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
+        <Nav className="navbar-links">
+          <Nav.Link as={NavLink} to="/">
+            Home
+          </Nav.Link>
+          <Nav.Link as={NavLink} to="/menu">
+            Menu
+          </Nav.Link>
+          <Nav.Link as={NavLink} to="/birre">
+            Birre
+          </Nav.Link>
+          <Nav.Link as={NavLink} to="/contatti">
+            Contatti
+          </Nav.Link>
+        </Nav>
       </Container>
     </Navbar>
   );
