@@ -486,3 +486,67 @@ a:hover {
     text-align: left;
   }
 }
+
+/* ---------- Admin ---------- */
+.admin-container { max-width: 900px; }
+.admin-login { max-width: 420px; }
+
+.admin-form .form-label { color: var(--gold); font-size: 0.9rem; }
+
+.admin-form .form-control,
+.admin-form .form-select {
+  background-color: var(--wood-dark);
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  color: var(--cream);
+}
+
+.admin-form .form-control:focus,
+.admin-form .form-select:focus {
+  background-color: var(--wood-dark);
+  color: var(--cream);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 0.2rem rgba(201, 162, 75, 0.25);
+}
+.text-muted-custom { color: #b9a888; }
+
+.admin-category { margin-bottom: 2.5rem; }
+
+.admin-category-title {
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+  flex-wrap: wrap;
+}
+
+.admin-row.is-hidden { opacity: 0.55; }
+.admin-row-main { flex: 1 1 220px; min-width: 0; }
+.admin-row-desc { font-size: 0.85rem; color: #b9a888; }
+.admin-row-price { font-weight: 700; color: var(--gold); white-space: nowrap; }
+.admin-row-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+.admin-modal .modal-content {
+  background-color: var(--wood);
+  color: var(--cream);
+  border: 1px solid var(--gold);
+}
+
+.admin-modal .modal-header,
+.admin-modal .modal-footer {
+  border-color: rgba(201, 162, 75, 0.35);
+}
+
+.admin-modal .modal-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+}
+
+.admin-modal .btn-close { filter: invert(1); }
