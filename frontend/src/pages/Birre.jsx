@@ -1,16 +1,27 @@
-import { Container } from "react-bootstrap";
+import { Container, Spinner, Alert } from "react-bootstrap";
 import MenuSection from "../components/MenuSection";
-import { menu } from "../data/menu";
+import { useMenu } from "../hooks/useMenu";
 
 function Birre() {
-  const birre = menu.find((s) => s.slug === "birre");
-  const bibite = menu.find((s) => s.slug === "bibite");
+  const { menu, loading, error } = useMenu();
+  const sections = menu.filter(
+    (s) => s.slug === "birre" || s.slug === "bibite",
+  );
 
   return (
     <Container className="py-5 menu-container">
       <h1 className="page-title text-center mb-5">Birre e bibite</h1>
-      <MenuSection section={birre} />
-      <MenuSection section={bibite} />
+
+      {loading && (
+        <div className="text-center">
+          <Spinner animation="border" variant="warning" />
+        </div>
+      )}
+      {error && <Alert variant="danger">{error}</Alert>}
+
+      {sections.map((section) => (
+        <MenuSection key={section.slug} section={section} />
+      ))}
     </Container>
   );
 }

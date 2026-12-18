@@ -12,7 +12,7 @@ function MenuSection({ section }) {
 
       <div className="menu-items">
         {section.items.map((item) => (
-          <div key={item.name} className="menu-item">
+          <div key={item.id} className="menu-item">
             <img
               src={item.image || PLACEHOLDER}
               alt={item.name}
