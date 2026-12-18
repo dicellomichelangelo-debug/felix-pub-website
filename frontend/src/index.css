@@ -202,6 +202,159 @@ a:hover {
   margin: 1.5rem 0 0;
 }
 
+/* ---------- Home ---------- */
+.home-carousel-img {
+  width: 100%;
+  height: 55vh;
+  min-height: 280px;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+/* Didascalia: sopra gli indicatori */
+.home-carousel .carousel-caption {
+  background: linear-gradient(to top, rgba(28, 20, 16, 0.9), transparent);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3rem 1rem 3.25rem;   /* spazio in basso per gli indicatori */
+  text-align: center;
+}
+
+.home-carousel .carousel-caption p {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cream);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Indicatori (i tratteggi) più piccoli, dorati, in fondo */
+.home-carousel .carousel-indicators {
+  margin-bottom: 0.75rem;
+}
+
+.home-carousel .carousel-indicators [data-bs-target] {
+  width: 28px;
+  height: 3px;
+  background-color: var(--gold);
+  border: 0;
+  opacity: 0.5;
+}
+
+.home-carousel .carousel-indicators .active {
+  opacity: 1;
+}
+.carousel-indicators [data-bs-target] {
+  background-color: var(--gold);
+}
+
+.home-hero-text {
+  padding: 3rem 1rem;
+}
+
+.home-intro {
+  max-width: 640px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 0 auto 1.5rem;
+}
+
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.btn-gold,
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--wood-dark);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+}
+
+.btn-gold-outline,
+.btn-gold-outline:hover,
+.btn-gold-outline:focus {
+  background-color: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+}
+
+.btn-gold-outline:hover {
+  background-color: var(--gold);
+  color: var(--wood-dark);
+}
+
+@media (min-width: 576px) {
+  .home-buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* Desktop: testo a sinistra, carosello verticale a destra */
+@media (min-width: 992px) {
+  .home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+  }
+
+  .home-hero-media {
+    order: 2;
+  }
+
+  .home-hero-text {
+    order: 1;
+    padding: 0;
+  }
+
+  .home-carousel {
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .home-carousel-img {
+    height: min(72vh, 640px);
+    max-height: none;
+    object-position: center;
+  }
+
+  .home-intro {
+    margin: 0 0 1.5rem;
+  }
+
+  .home-buttons {
+    justify-content: flex-start;
+  }
+
+  .home-hero-text .page-title::after {
+    margin-left: 0;
+  }
+}
 /* ---------- Da tablet in su ---------- */
 @media (min-width: 768px) {
   .navbar-inner {
@@ -215,5 +368,121 @@ a:hover {
 
   .navbar-links .nav-link {
     font-size: 0.95rem;
+  }
+}
+/* ---------- Layout con footer in fondo ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--green);
+  border-top: 3px solid var(--gold);
+  color: var(--cream);
+  padding: 3rem 0 1.5rem;
+  margin-top: 3rem;
+}
+
+.footer-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.footer-list svg {
+  color: var(--gold);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.site-footer a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 1.15rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.footer-social a:hover {
+  background-color: var(--gold);
+  color: var(--green);
+}
+
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(201, 162, 75, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
   }
 }
