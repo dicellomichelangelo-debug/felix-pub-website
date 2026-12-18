@@ -48,3 +48,25 @@ export const createItem = (item) =>
 
 export const deleteItem = (id) =>
   authFetch(`/api/admin/items/${id}`, { method: 'DELETE' })
+export async function uploadImage(file) {
+  const body = new FormData()
+  body.append('file', file)
+
+  // niente Content-Type: lo imposta il browser per i file
+  const res = await fetch(`${API_URL}/api/admin/images`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${getToken()}` },
+    body,
+  })
+
+  if (res.status === 401 || res.status === 403) {
+    logout()
+    window.location.href = '/admin/login'
+    throw new Error('Sessione scaduta')
+  }
+  if (res.status === 413) throw new Error('File troppo grande (massimo 10 MB)')
+  if (res.status === 400) throw new Error('Formato non supportato (usa JPG, PNG o WEBP)')
+  if (!res.ok) throw new Error('Caricamento non riuscito')
+
+  return (await res.json()).url
+}

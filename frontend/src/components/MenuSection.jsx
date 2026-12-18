@@ -1,5 +1,6 @@
 import { Badge } from "react-bootstrap";
 import { formatPrice } from "../utils/formatPrice";
+import { imageUrl } from "../utils/imageUrl";
 
 const PLACEHOLDER = "/images/placeholder.svg";
 
@@ -14,7 +15,7 @@ function MenuSection({ section }) {
         {section.items.map((item) => (
           <div key={item.id} className="menu-item">
             <img
-              src={item.image || PLACEHOLDER}
+              src={imageUrl(item.image) || PLACEHOLDER}
               alt={item.name}
               className="menu-item-img"
               loading="lazy"

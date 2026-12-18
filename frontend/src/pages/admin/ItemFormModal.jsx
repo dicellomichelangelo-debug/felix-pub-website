@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { Modal, Form, Button, Alert, Row, Col } from "react-bootstrap";
+import { uploadImage } from "../../api/adminApi";
+import { imageUrl } from "../../utils/imageUrl";
+
+const PLACEHOLDER = "/images/placeholder.svg";
 
 function ItemFormModal({
   item,
@@ -19,9 +23,27 @@ function ItemFormModal({
   const [categoryId, setCategoryId] = useState(defaultCategoryId);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   function change(field, value) {
     setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  async function handleFile(e) {
+    const file = e.target.files[0];
+    e.target.value = ""; // permette di riselezionare lo stesso file
+    if (!file) return;
+
+    setError(null);
+    setUploading(true);
+    try {
+      const url = await uploadImage(file);
+      change("image", url);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleSubmit(e) {
@@ -105,15 +127,41 @@ function ItemFormModal({
           </Row>
 
           <Form.Group className="mb-3">
-            <Form.Label>Foto (percorso o link)</Form.Label>
-            <Form.Control
-              placeholder="/images/products/panino.jpg"
-              value={form.image}
-              onChange={(e) => change("image", e.target.value)}
-            />
+            <Form.Label>Foto</Form.Label>
+            <div className="admin-photo">
+              <img
+                src={imageUrl(form.image) || PLACEHOLDER}
+                alt="Anteprima"
+                className="admin-photo-preview"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = PLACEHOLDER;
+                }}
+              />
+              <div className="admin-photo-actions">
+                <Form.Control
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleFile}
+                  disabled={uploading}
+                />
+                {uploading && (
+                  <small className="text-muted-custom">Caricamento...</small>
+                )}
+                {form.image && !uploading && (
+                  <Button
+                    variant="outline-danger"
+                    size="sm"
+                    onClick={() => change("image", "")}
+                  >
+                    Rimuovi foto
+                  </Button>
+                )}
+              </div>
+            </div>
             <Form.Text className="text-muted-custom">
-              Vuoto = immagine segnaposto. Il caricamento dei file arriva subito
-              dopo.
+              JPG, PNG o WEBP, massimo 10 MB. Senza foto il sito mostra
+              l'immagine segnaposto.
             </Form.Text>
           </Form.Group>
 
@@ -138,7 +186,11 @@ function ItemFormModal({
           <Button variant="outline-light" onClick={onClose}>
             Annulla
           </Button>
-          <Button type="submit" className="btn-gold" disabled={saving}>
+          <Button
+            type="submit"
+            className="btn-gold"
+            disabled={saving || uploading}
+          >
             {saving ? "Salvo..." : "Salva"}
           </Button>
         </Modal.Footer>
