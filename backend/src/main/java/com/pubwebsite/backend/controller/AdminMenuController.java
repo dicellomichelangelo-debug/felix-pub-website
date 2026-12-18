@@ -1,10 +1,12 @@
 package com.pubwebsite.backend.controller;
 
 import com.pubwebsite.backend.dto.AdminDtos.AdminCategoryDto;
+import com.pubwebsite.backend.dto.AdminDtos.AdminItemDto;
+import com.pubwebsite.backend.dto.AdminDtos.ItemRequest;
 import com.pubwebsite.backend.service.AdminMenuService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +23,23 @@ public class AdminMenuController {
     @GetMapping("/menu")
     public List<AdminCategoryDto> getFullMenu() {
         return adminMenuService.getFullMenu();
+    }
+
+    @PostMapping("/items")
+    @ResponseStatus(HttpStatus.CREATED)
+    public AdminItemDto createItem(@Valid @RequestBody ItemRequest request) {
+        return adminMenuService.createItem(request);
+    }
+
+    @PutMapping("/items/{id}")
+    public AdminItemDto updateItem(@PathVariable Long id,
+                                   @Valid @RequestBody ItemRequest request) {
+        return adminMenuService.updateItem(id, request);
+    }
+
+    @DeleteMapping("/items/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteItem(@PathVariable Long id) {
+        adminMenuService.deleteItem(id);
     }
 }

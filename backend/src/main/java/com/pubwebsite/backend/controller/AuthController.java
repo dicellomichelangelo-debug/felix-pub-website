@@ -3,7 +3,10 @@ package com.pubwebsite.backend.controller;
 import com.pubwebsite.backend.security.JwtService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
@@ -16,6 +19,7 @@ public class AuthController {
     private final JwtService jwtService;
     private final String adminUsername;
     private final String adminPassword;
+
     public AuthController(JwtService jwtService,
                           @Value("${app.admin.username}") String adminUsername,
                           @Value("${app.admin.password}") String adminPassword) {
@@ -36,12 +40,7 @@ public class AuthController {
         return new LoginResponse(jwtService.generateToken(adminUsername));
     }
 
-    // Rotta di prova: risponde solo con un token valido
-    @GetMapping("/admin/ping")
-    public String ping() {
-        return "ok";
-    }
-
+    
     private boolean same(String a, String b) {
         return MessageDigest.isEqual(
                 a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
