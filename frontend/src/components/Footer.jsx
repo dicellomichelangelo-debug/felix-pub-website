@@ -86,12 +86,12 @@ function Footer() {
             <h2 className="footer-title">Orari</h2>
             <ul className="footer-list">
               {hours.map((h) => (
-                <li key={h.days}>
+                <li key={h.label}>
                   <ClockFill />
                   <span>
-                    <strong>{h.days}</strong>
+                    <strong>{h.label}</strong>
                     <br />
-                    {h.time}
+                    {h.days}: {h.time}
                   </span>
                 </li>
               ))}
@@ -104,7 +104,6 @@ function Footer() {
             <Link to="/">Home</Link>
             <Link to="/menu">Menu</Link>
             <Link to="/birre">Birre</Link>
-            <Link to="/contatti">Contatti</Link>
           </nav>
           <small>
             © {new Date().getFullYear()} {name}. Tutti i diritti riservati.

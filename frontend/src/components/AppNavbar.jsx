@@ -22,9 +22,6 @@ function AppNavbar() {
           <Nav.Link as={NavLink} to="/birre">
             Birre
           </Nav.Link>
-          <Nav.Link as={NavLink} to="/contatti">
-            Contatti
-          </Nav.Link>
         </Nav>
       </Container>
     </Navbar>
